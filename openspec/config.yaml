@@ -1,0 +1,55 @@
+schema: spec-driven
+
+context: |
+  staging-app is staging's test follower: it pins staging-lib on stable
+  through headwater, for the follow suites' test drives. On staging, the
+  follower test drive holds it, with the rule that moves its pin when
+  staging-lib's stable moves. The repository holds its seed alone: the
+  merge queue, flume's binding, the toolchain and OpenSpec.
+
+  The design is part 9 of
+  design/research/2026-12-09-how-a-drive-shares-its-releases-with-another.html
+  in boomdrivedev/blueprints, "Every drive on production; staging holds
+  test drives", with its sections "The first test drives" and "The
+  pair's settings". It rests on the claims
+  every-drive-lives-on-production-and-staging-holds-test-drives and
+  staging-test-drives-hold-no-data-a-member-keeps, in Boom. Where this
+  repository and the design disagree, the design wins: a part of it that
+  no longer holds changes there first, never worked around here.
+
+  Stack: devenv for the shell, moon (through proto) for the checks and
+  treefmt for formatting. Every tool runs through the shell, one command
+  at a time: devenv shell -- <command>. Each check is a moon task tagged
+  with its layer; CLAUDE.md names the layers. sluice gates every merge
+  into a bolt and onto main on the tasks tagged check-static alone, each
+  project's format, lint and typecheck, for the projects a candidate
+  affects: no test runs in a gate, and the layer check-fast is run by
+  hand. The gate runs in a sandbox that reaches nothing past the host,
+  so no gated task installs or fetches anything. treefmt fails on a
+  tracked file no formatter claims and no exclude names (treefmt.nix).
+
+  Commits: stage by pathspec and commit the paths you wrote, git add
+  <paths>, then git commit -m "<subject>" -- <paths>; never -a, never
+  add . Conventional Commits subjects, scoped to the part of the tree
+  touched; the commit-msg hook refuses any other.
+
+rules:
+  specs:
+    - "A spec changes only through a delta in the change that builds it, and each scenario is one a moon task proves. A scenario no existing check proves is a check this change adds, in its tasks; never a step done by hand."
+    - "Before you commit a change's specs, run the repository's check of each open change as it would archive (`moon run root:changes` in the shell) and fix each requirement it refuses. A requirement, as the archive writes it, holds 500 characters or less."
+  design:
+    - "Name each part of the design in boomdrivedev/blueprints, and each claim in Boom, that this design relies on. Where the design departs from one, name it and say why."
+  tasks:
+    - "Each task says what must be true and names the moon task that proves it, run as `devenv shell -- moon run <project>:<task>`. No task is a step done by hand, a deploy or work after the landing."
+    - "A task that edits a spec names `moon run root:changes` as its check."
+    - "A task that adds a part with its own language or tooling, the follower's source among them, adds it as a moon project of its own in .moon/workspace.yml, with its language declared and a task per check, format, lint, typecheck and test, each tagged check-fast, the format, lint and typecheck tagged check-static too, each declaring its inputs, /devenv.nix, /devenv.lock and /.prototools among them. A check-static task runs with no network, from what the devenv shell fetched outside the gate."
+    - "A task that adds a tool pins its version in devenv.nix or .prototools, never a range, and runs it from there in every task."
+    - "A task that adds a file type has treefmt.nix claim it with a formatter or name it in an exclude, with its reason, in the same task."
+    - "The last task runs the checks of the moon projects the change touches, never the whole workspace, which sluice runs at the merge."
+
+operations:
+  apply:
+    guidance:
+      - "Tick a task only once the check it names passes, run as the task names it."
+      - "Where a task leaves a detail open, decide it the way a careful engineer would from the design in boomdrivedev/blueprints, the claims in Boom, openspec/specs, CLAUDE.md and the code, in that order, and name each choice in your summary. An open detail is not a reason to pause."
+      - "Pause only when the same check still fails after two attempts, or when passing would mean changing the design, a claim in Boom or a spec under openspec/specs that the task does not tell you to change."
