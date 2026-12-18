@@ -1,0 +1,3 @@
+{"schema":"sluice/log@1","at":"2026-12-15T04:27:29Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-18T20:09:24Z","event":"read-refused","host":"deneb","remote":"origin","asked":"main's pull requests","said":"fetching main from origin failed: fatal: unable to access 'https://github.com/boomdrivedev/staging-app.git/': The requested URL returned error: 503","intake":true}
+{"schema":"sluice/log@1","at":"2026-12-18T20:09:55Z","event":"read-refused","host":"deneb","remote":"origin","asked":"main's pull requests","said":"fetching every branch and sluice's records from origin failed: fatal: unable to access 'https://github.com/boomdrivedev/staging-app.git/': The requested URL returned error: 503","intake":true}
