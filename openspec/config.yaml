@@ -21,10 +21,10 @@ context: |
   treefmt for formatting. Every tool runs through the shell, one command
   at a time: devenv shell -- <command>. Each check is a moon task tagged
   with its layer; CLAUDE.md names the layers. sluice gates every merge
-  into a bolt and onto main on the tasks tagged check-static alone, each
-  project's format, lint and typecheck, for the projects a candidate
-  affects: no test runs in a gate, and the layer check-fast is run by
-  hand. The gate runs in a sandbox that reaches nothing past the host,
+  into a bolt and onto main on the tasks tagged check-static, each
+  project's format, lint and typecheck, and check-openspec, the specs and
+  open changes, for the projects a candidate affects: no test runs in a
+  gate, and the layer check-fast is run by hand. The gate runs in a sandbox that reaches nothing past the host,
   so no gated task installs or fetches anything. treefmt fails on a
   tracked file no formatter claims and no exclude names (treefmt.nix).
 
@@ -36,12 +36,12 @@ context: |
 rules:
   specs:
     - "A spec changes only through a delta in the change that builds it, and each scenario is one a moon task proves. A scenario no existing check proves is a check this change adds, in its tasks; never a step done by hand."
-    - "Before you commit a change's specs, run the repository's check of each open change as it would archive (`moon run root:changes` in the shell) and fix each requirement it refuses. A requirement, as the archive writes it, holds 500 characters or less."
+    - "Before you commit a change's specs, run `sluice exec <base> -- check-openspec` and fix each requirement that it refuses. A requirement, as the archive writes it, holds 500 characters or less."
   design:
     - "Name each part of the design in boomdrivedev/blueprints, and each claim in Boom, that this design relies on. Where the design departs from one, name it and say why."
   tasks:
     - "Each task says what must be true and names the moon task that proves it, run as `devenv shell -- moon run <project>:<task>`. No task is a step done by hand, a deploy or work after the landing."
-    - "A task that edits a spec names `moon run root:changes` as its check."
+    - "A task that edits a spec names `check-openspec`, run through sluice (`sluice exec <base> -- check-openspec`), as its check."
     - "A task that adds a part with its own language or tooling, the follower's source among them, adds it as a moon project of its own in .moon/workspace.yml, with its language declared and a task per check, format, lint, typecheck and test, each tagged check-fast, the format, lint and typecheck tagged check-static too, each declaring its inputs, /devenv.nix, /devenv.lock and /.prototools among them. A check-static task runs with no network, from what the devenv shell fetched outside the gate."
     - "A task that adds a tool pins its version in devenv.nix or .prototools, never a range, and runs it from there in every task."
     - "A task that adds a file type has treefmt.nix claim it with a formatter or name it in an exclude, with its reason, in the same task."
