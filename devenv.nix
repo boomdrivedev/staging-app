@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   lib,
   ...
@@ -78,6 +79,8 @@ in
     pkgs.git-cliff
     proto
     openspec
+    # Runs the openspec above, which it takes from the PATH.
+    inputs.plugin-openspec.packages.${pkgs.stdenv.hostPlatform.system}.check-openspec
   ];
 
   # moon's task archives are shared by every worktree; the rest of .moon/cache

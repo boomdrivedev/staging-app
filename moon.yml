@@ -1,10 +1,16 @@
 $schema: 'https://moonrepo.dev/schemas/project.json'
 
 tasks:
+  # Formats a copy of the tracked files, as they are on the disk, and prints
+  # what it would change: it writes no file of the checkout.
   # moon walks these globs on disk, not through git, so each entry of
   # .gitignore is negated here.
   format:
-    command: 'treefmt --ci'
+    script: |
+      copy=$(mktemp -d)
+      trap 'rm -rf "$copy"' EXIT
+      git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$copy"
+      (cd "$copy" && treefmt --ci) || { GIT_OPTIONAL_LOCKS=0 git --no-pager --work-tree="$copy" diff; exit 1; }
     inputs:
       - '/**/*'
       - '!/**/.devenv/**'
@@ -26,15 +32,10 @@ tasks:
     inputs: ['/cliff.toml', '/devenv.nix', '/devenv.lock']
     tags: [check-fast, check-static]
     options: {runFromWorkspaceRoot: true, cache: false}
-  specs:
-    command: 'openspec validate --specs --strict --no-interactive'
-    env: {OPENSPEC_TELEMETRY: '0', OPENSPEC_NO_UPDATE_CHECK: '1'}
-    inputs: ['/openspec/specs/**/*', '/openspec/config.yaml', '/devenv.nix', '/devenv.lock']
-    tags: [check-fast]
-    options: {runFromWorkspaceRoot: true}
-  # Each open change validates, and archives cleanly onto a copy of the specs.
-  changes:
-    command: 'sh check-changes.sh'
-    inputs: ['/openspec/changes/**/*', '!/openspec/changes/archive/**/*', '/openspec/specs/**/*', '/openspec/config.yaml', '/check-changes.sh', '/devenv.nix', '/devenv.lock']
-    tags: [check-fast]
+  # The specs and each open change, as it would archive, under the
+  # plugin-openspec that devenv.yaml pins.
+  openspec:
+    command: 'check-openspec'
+    inputs: ['/openspec/**/*', '/devenv.nix', '/devenv.yaml', '/devenv.lock']
+    tags: [check-openspec]
     options: {runFromWorkspaceRoot: true}
