@@ -47,7 +47,7 @@ to run by hand:
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts) | main and `bolt/*` |
+| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts) and the commits' messages (git-cliff, `cliff.toml`) | main and `bolt/*` |
 | `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive | no gate |
 
 The one project is `root`. The code joins as a moon project of its own,
@@ -66,5 +66,5 @@ worktrees, OpenSpec changes, landed through sluice.
 
 Stage by pathspec and commit the paths you wrote: `git add <paths>`,
 then `git commit -m "<subject>" -- <paths>`. Never `-a`, never `add .`.
-Conventional Commits subjects, scope the part of the tree touched; the
-commit-msg hook refuses any other.
+Conventional Commits subjects, scope the part of the tree touched:
+`root:commits` refuses any other in the gate.

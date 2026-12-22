@@ -1,0 +1,12 @@
+# root:commits' rule for a commit's message: one that is not conventional and
+# that no parser skips fails git-cliff.
+[git]
+conventional_commits = true
+require_conventional = true
+commit_parsers = [
+  { message = "^(Merge |Revert \")", skip = true },
+  # The commit sluice tests a branch's join in.
+  { message = "^sluice candidate$", skip = true },
+  # GitHub's, on main before this check.
+  { message = "^Initial commit$", skip = true },
+]

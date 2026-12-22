@@ -39,9 +39,7 @@ _: {
   # .prototools is TOML under a name with no extension.
   programs.taplo.enable = true;
   settings.formatter.taplo.includes = [ ".prototools" ];
-  # .versionrc is YAML under a name with no extension.
   programs.yamlfmt.enable = true;
-  settings.formatter.yamlfmt.includes = [ ".versionrc" ];
   programs.yamlfmt.settings.formatter = {
     type = "basic";
     retain_line_breaks_single = true;
