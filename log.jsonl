@@ -1,0 +1,16 @@
+{"schema":"sluice/log@1","at":"2026-12-22T17:01:55Z","event":"submitted","id":3,"head":"02fa478385f1a03cf7704340b1fb8921a3821aae"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:01:57Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:00Z","event":"opened","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:00Z","event":"claimed","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:00Z","event":"testing","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","submissions":[3],"place":"sluice/try/bolt/staging-apps-checks-of-specs-and-format/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:18Z","event":"running","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:21Z","event":"ran","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","task":"root:commits","hash":"7cfcd229a8d4e14a3f13264bce85efcda9e9d06ef08193d5322ff02c3aae3910","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:21Z","event":"replayed","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","task":"root:format","hash":"6233114d349b044a388f86c1d7771d9ebeaf4d04afbb635352cead6afc4b1c60","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:21Z","event":"detail","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","detail":{"took_ms":59,"estimate_ms":180,"changed":["CLAUDE.md","devenv.nix","openspec/config.yaml","devenv.lock","moon.yml",".config/sluice.toml","devenv.yaml","check-changes.sh"]}}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:21Z","event":"ended","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:21Z","event":"result","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:21Z","event":"landing","ids":[3],"from":"c469fae24fdd4ddb2322df03264813c1ff77ccf6","to":"ea39a6746c89eedc2db58d1a22d5d164de3c0b62"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:25Z","event":"released","place":"sluice/try/bolt/staging-apps-checks-of-specs-and-format/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:25Z","event":"closed","combination":"0c6a4b1af6889634def03fdc67d20043bd937749","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:28Z","event":"landed","ids":[3],"to":"ea39a6746c89eedc2db58d1a22d5d164de3c0b62"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:02:29Z","event":"pending","id":3,"notification":"3:landed","why":"no session recorded"}

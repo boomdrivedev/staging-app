@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 3,
+  "branch": "bolt/staging-apps-checks-of-specs-and-format",
+  "head": "02fa478385f1a03cf7704340b1fb8921a3821aae",
+  "from": {
+    "agent": "chore/staging-app-runs-check-openspec-and-checks-its-format-in-a-copy",
+    "worktree": "chore/staging-app-runs-check-openspec-and-checks-its-format-in-a-copy",
+    "path": "/Users/chuck/.local/share/flume/places/29d5ea53c239/chore--staging-app-runs-check-openspec-and-checks-its-format-in-a-copy",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-22T17:01:55Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "0c6a4b1af6889634def03fdc67d20043bd937749",
+    "on": "c469fae24fdd4ddb2322df03264813c1ff77ccf6",
+    "submissions": [
+      3
+    ]
+  },
+  "result": "passed",
+  "landed_as": "ea39a6746c89eedc2db58d1a22d5d164de3c0b62",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 22000,
+  "span": "00-b5610016c09186c0c8e96aad0944e74e-f452e537d68afd1e-01"
+}

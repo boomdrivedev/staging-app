@@ -1,0 +1,18 @@
+{
+  "schema": "sluice/branch@1",
+  "branch": "bolt/staging-apps-checks-of-specs-and-format",
+  "log": "sluice/log@1",
+  "base": "ea39a6746c89eedc2db58d1a22d5d164de3c0b62",
+  "verified": false,
+  "window": 2,
+  "next_place": 2,
+  "next_candidate": 2,
+  "candidates": [],
+  "landing": null,
+  "release": [],
+  "outbox": [],
+  "lead": "deneb",
+  "landed": "ea39a6746c89eedc2db58d1a22d5d164de3c0b62",
+  "made_from": "main",
+  "kept": "2026-12-22T17:02:29Z"
+}
