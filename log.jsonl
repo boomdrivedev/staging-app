@@ -1,0 +1,17 @@
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:24Z","event":"submitted","id":1,"head":"02f27fae2c219ac2037f63c1c55d28ec5da520c9"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:25Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:29Z","event":"opened","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:29Z","event":"testing","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","submissions":[1],"place":""}
+{"schema":"sluice/log@1","at":"2026-12-22T08:37:45Z","event":"claimed","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:37:45Z","event":"testing","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","submissions":[1],"place":"sluice/try/bolt/staging-apps-tree-holds-no-dead-tooling/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:14Z","event":"running","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:18Z","event":"ran","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","task":"root:commits","hash":"e9aa7402c0d77d27b3f7714c76795bd794975c1b61cfda98692c10a09e1a0de2","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:18Z","event":"replayed","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","task":"root:format","hash":"807dca0bd35930ff94192087d8d8492390a3846cc540d8a3286e9e7e1ebf117a","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:18Z","event":"detail","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","detail":{"took_ms":60,"estimate_ms":249,"changed":["devenv.nix",".moon/workspace.yml","cliff.toml",".versionrc",".config/flume.toml",".moon/toolchains.yml",".config/kit.toml","CLAUDE.md","openspec/config.yaml","devenv.lock","moon.yml",".config/sluice.toml",".prototools","devenv.yaml","treefmt.nix"]}}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:18Z","event":"ended","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:18Z","event":"result","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:18Z","event":"landing","ids":[1],"from":"b8f5ed7f7562e94fc0971ef1c5ca60db550b4986","to":"3813f6b60a9b069fc220343e9e63e961af1514b6"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:23Z","event":"released","place":"sluice/try/bolt/staging-apps-tree-holds-no-dead-tooling/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:23Z","event":"closed","combination":"9f52fc913de2a416db6d14fb58c701793a9509f1","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:26Z","event":"landed","ids":[1],"to":"3813f6b60a9b069fc220343e9e63e961af1514b6"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:28Z","event":"pending","id":1,"notification":"1:landed","why":"no session recorded"}

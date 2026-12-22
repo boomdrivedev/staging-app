@@ -1,0 +1,18 @@
+{
+  "schema": "sluice/branch@1",
+  "branch": "bolt/staging-apps-tree-holds-no-dead-tooling",
+  "log": "sluice/log@1",
+  "base": "3813f6b60a9b069fc220343e9e63e961af1514b6",
+  "verified": false,
+  "window": 2,
+  "next_place": 2,
+  "next_candidate": 2,
+  "candidates": [],
+  "landing": null,
+  "release": [],
+  "outbox": [],
+  "lead": "deneb",
+  "landed": "3813f6b60a9b069fc220343e9e63e961af1514b6",
+  "made_from": "main",
+  "kept": "2026-12-22T08:38:28Z"
+}
