@@ -40,24 +40,26 @@ holds for a fix or a chore too. Never edit a spec file directly.
 Every tool runs through the shell, one command at a time:
 `devenv shell -- <command>`. moon runs the checks, tagged by layer
 (`.moon/workspace.yml`). `.config/sluice.toml` requires `#check-static`
-alone of main and every `bolt/*`, for the projects a candidate affects,
-in a sandbox that reaches nothing past the host: no test runs in a gate
-(the user, 2026-12-03). The layer `check-fast` is for agents and people
-to run by hand:
+and `#check-openspec` of main and every `bolt/*`, for the projects a
+candidate affects, in a sandbox that reaches nothing past the host: no
+test runs in a gate (the user, 2026-12-03). The layer `check-fast` is
+for agents and people to run by hand:
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts) and the commits' messages (git-cliff, `cliff.toml`) | main and `bolt/*` |
-| `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive | no gate |
+| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts, in a copy of the tracked files, so it writes nothing in the checkout) and the commits' messages (git-cliff, `cliff.toml`) | main and `bolt/*` |
+| `check-openspec` | the root's specs and open changes, each change validated as it would archive (plugin-openspec's `check-openspec`, which `devenv.yaml` pins) | main and `bolt/*` |
+| `check-fast` | all of `check-static` | no gate |
 
 The one project is `root`. The code joins as a moon project of its own,
 with a task per check, format, lint, typecheck and test, each tagged
 `check-fast`, and its format, lint and typecheck tagged `check-static`
 too. A `check-static` task runs with no network, from what the devenv
 shell fetched outside the gate. `devenv shell -- moon run
-:#check-static` runs what the gate requires, `devenv shell -- moon run
-:#check-fast` the fast layer, and `sluice exec main -- moon run
-<project>:<task>` runs a task under sluice's bound on this host.
+:#check-static :#check-openspec` runs what the gate requires, `devenv
+shell -- moon run :#check-fast` the fast layer, and `sluice exec main --
+moon run <project>:<task>` runs a task under sluice's bound on this
+host.
 
 flume launches staging-app's work (`.config/flume.toml`): plain git
 worktrees, OpenSpec changes, landed through sluice.
