@@ -1,0 +1,38 @@
+{"schema":"sluice/log@1","at":"2026-12-15T04:27:29Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-18T20:09:24Z","event":"read-refused","host":"deneb","remote":"origin","asked":"main's pull requests","said":"fetching main from origin failed: fatal: unable to access 'https://github.com/boomdrivedev/staging-app.git/': The requested URL returned error: 503","intake":true}
+{"schema":"sluice/log@1","at":"2026-12-18T20:09:55Z","event":"read-refused","host":"deneb","remote":"origin","asked":"main's pull requests","said":"fetching every branch and sluice's records from origin failed: fatal: unable to access 'https://github.com/boomdrivedev/staging-app.git/': The requested URL returned error: 503","intake":true}
+{"schema":"sluice/log@1","at":"2026-12-22T06:05:23Z","event":"read-again","host":"deneb","remote":"origin","since":"2026-12-18T20:09:24Z","stood":294959,"rounds":5538,"intake":true}
+{"schema":"sluice/log@1","at":"2026-12-22T06:55:37Z","event":"read-refused","host":"deneb","remote":"origin","asked":"main's pull requests","said":"tried 1 times over 30s: GET /repos/boomdrivedev/staging-app/pulls?state=open&per_page=100&page=1: Service Error: request timed out: request timed out","intake":true}
+{"schema":"sluice/log@1","at":"2026-12-22T06:55:39Z","event":"read-again","host":"deneb","remote":"origin","since":"2026-12-22T06:55:37Z","stood":2,"rounds":1,"intake":true}
+{"schema":"sluice/log@1","at":"2026-12-22T08:42:41Z","event":"submitted","id":2,"head":"3813f6b60a9b069fc220343e9e63e961af1514b6"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:42:45Z","event":"opened","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:42:45Z","event":"testing","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","submissions":[2],"place":""}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:29Z","event":"claimed","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:29Z","event":"testing","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","submissions":[2],"place":"sluice/try/main/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:47Z","event":"running","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:50Z","event":"ran","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","task":"root:commits","hash":"e9aa7402c0d77d27b3f7714c76795bd794975c1b61cfda98692c10a09e1a0de2","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:50Z","event":"replayed","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","task":"root:format","hash":"807dca0bd35930ff94192087d8d8492390a3846cc540d8a3286e9e7e1ebf117a","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:50Z","event":"detail","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","detail":{"took_ms":39,"estimate_ms":225,"changed":["devenv.nix",".moon/workspace.yml","cliff.toml",".versionrc",".config/flume.toml",".moon/toolchains.yml",".config/kit.toml","CLAUDE.md","openspec/config.yaml","devenv.lock","moon.yml",".config/sluice.toml",".prototools","devenv.yaml","treefmt.nix"]}}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:50Z","event":"ended","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:50Z","event":"result","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:50Z","event":"landing","ids":[2],"from":"b8f5ed7f7562e94fc0971ef1c5ca60db550b4986","to":"c469fae24fdd4ddb2322df03264813c1ff77ccf6"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:55Z","event":"released","place":"sluice/try/main/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:55Z","event":"closed","combination":"9ef4078af2d792299ae6591e1ecd0e9bc6007528","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:47:57Z","event":"landed","ids":[2],"to":"c469fae24fdd4ddb2322df03264813c1ff77ccf6"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:04:13Z","event":"submitted","id":4,"head":"ea39a6746c89eedc2db58d1a22d5d164de3c0b62"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:04:16Z","event":"opened","combination":"7dd391ab3bc272a48018604a70548821479209d3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:04:16Z","event":"testing","combination":"7dd391ab3bc272a48018604a70548821479209d3","submissions":[4],"place":""}
+{"schema":"sluice/log@1","at":"2026-12-22T17:05:51Z","event":"claimed","combination":"7dd391ab3bc272a48018604a70548821479209d3","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:05:51Z","event":"testing","combination":"7dd391ab3bc272a48018604a70548821479209d3","submissions":[4],"place":"sluice/try/main/2"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:05Z","event":"running","combination":"7dd391ab3bc272a48018604a70548821479209d3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:09Z","event":"ran","combination":"7dd391ab3bc272a48018604a70548821479209d3","task":"root:commits","hash":"7cfcd229a8d4e14a3f13264bce85efcda9e9d06ef08193d5322ff02c3aae3910","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:09Z","event":"replayed","combination":"7dd391ab3bc272a48018604a70548821479209d3","task":"root:format","hash":"6233114d349b044a388f86c1d7771d9ebeaf4d04afbb635352cead6afc4b1c60","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:09Z","event":"detail","combination":"7dd391ab3bc272a48018604a70548821479209d3","detail":{"took_ms":50,"estimate_ms":193,"changed":["CLAUDE.md","devenv.nix","openspec/config.yaml","devenv.lock","moon.yml",".config/sluice.toml","devenv.yaml","check-changes.sh"]}}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:09Z","event":"ended","combination":"7dd391ab3bc272a48018604a70548821479209d3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:09Z","event":"result","combination":"7dd391ab3bc272a48018604a70548821479209d3","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:09Z","event":"landing","ids":[4],"from":"c469fae24fdd4ddb2322df03264813c1ff77ccf6","to":"8e7ff2901c5d724c1e4256104bf3ae53004125d6"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:14Z","event":"released","place":"sluice/try/main/2"}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:14Z","event":"closed","combination":"7dd391ab3bc272a48018604a70548821479209d3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T17:06:19Z","event":"landed","ids":[4],"to":"8e7ff2901c5d724c1e4256104bf3ae53004125d6"}
+{"schema":"sluice/log@1","at":"2026-12-23T06:13:57Z","event":"read-refused","host":"deneb","remote":"origin","asked":"main's pull requests","said":"tried 1 times over 30s: GET /repos/boomdrivedev/staging-app/pulls?state=open&per_page=100&page=1: Service Error: request timed out: request timed out","intake":true}
+{"schema":"sluice/log@1","at":"2026-12-23T06:13:59Z","event":"read-again","host":"deneb","remote":"origin","since":"2026-12-23T06:13:57Z","stood":2,"rounds":1,"intake":true}

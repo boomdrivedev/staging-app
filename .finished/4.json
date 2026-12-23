@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 4,
+  "branch": "main",
+  "head": "ea39a6746c89eedc2db58d1a22d5d164de3c0b62",
+  "from": {
+    "agent": "bolt/staging-apps-checks-of-specs-and-format",
+    "worktree": "pull/2",
+    "head": "bolt/staging-apps-checks-of-specs-and-format"
+  },
+  "submitted": "2026-12-22T17:04:13Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "7dd391ab3bc272a48018604a70548821479209d3",
+    "on": "c469fae24fdd4ddb2322df03264813c1ff77ccf6",
+    "submissions": [
+      4
+    ]
+  },
+  "result": "passed",
+  "landed_as": "8e7ff2901c5d724c1e4256104bf3ae53004125d6",
+  "subject": "bolt/staging-apps-checks-of-specs-and-format",
+  "under_test_ms": 114000,
+  "span": "00-839ddccea05e4e8366cda07e8e3e8291-1c5e5a43a1138937-01"
+}

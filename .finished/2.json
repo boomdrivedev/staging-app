@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 2,
+  "branch": "main",
+  "head": "3813f6b60a9b069fc220343e9e63e961af1514b6",
+  "from": {
+    "agent": "bolt/staging-apps-tree-holds-no-dead-tooling",
+    "worktree": "pull/1",
+    "head": "bolt/staging-apps-tree-holds-no-dead-tooling"
+  },
+  "submitted": "2026-12-22T08:42:41Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "9ef4078af2d792299ae6591e1ecd0e9bc6007528",
+    "on": "b8f5ed7f7562e94fc0971ef1c5ca60db550b4986",
+    "submissions": [
+      2
+    ]
+  },
+  "result": "passed",
+  "landed_as": "c469fae24fdd4ddb2322df03264813c1ff77ccf6",
+  "subject": "bolt/staging-apps-tree-holds-no-dead-tooling",
+  "under_test_ms": 306000,
+  "span": "00-8b19add4ff71e696e2cba6ed853a6fc2-66f1a5dd2f3693a5-01"
+}
